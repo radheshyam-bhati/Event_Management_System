@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Obsidian Ledger Events is the unified campus platform to discover lectures, organize student societies, manage approvals, and attend college gatherings."
+    />
+    <title>Obsidian Ledger Events — Where campus events come together</title>
+    <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js" defer></script>
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/pages/auth.css" />
+  </head>
+  <body class="landing-page">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div class="app-shell">
+      <!-- Sticky Navigation Header -->
+      <header id="landing-header" class="landing-header">
+        <nav class="landing-nav" aria-label="Primary navigation">
+          <a href="index.html" class="landing-brand" aria-label="Obsidian Ledger Events home">
+            <span class="landing-brand-badge" aria-hidden="true">O</span>
+            <span>
+              <span class="landing-brand-title">Obsidian Ledger</span>
+              <span class="landing-brand-sub">Events</span>
+            </span>
+          </a>
+
+          <div class="landing-nav-links">
+            <a href="#upcoming" class="landing-nav-link">Programme</a>
+            <a href="#about" class="landing-nav-link">System</a>
+            <a href="#platform" class="landing-nav-link">How It Works</a>
+            <a href="#roles" class="landing-nav-link">Roles</a>
+          </div>
+
+          <div class="landing-nav-actions">
+            <a href="pages/login.html" class="btn btn-link">Sign In</a>
+            <a href="pages/student/events.html" class="btn btn-primary">
+              Explore Events <iconify-icon icon="lucide:arrow-right" aria-hidden="true"></iconify-icon>
+            </a>
+          </div>
+
+          <button
+            type="button"
+            id="landing-menu-toggle"
+            class="landing-mobile-toggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="landing-mobile-drawer"
+          >
+            <iconify-icon icon="lucide:menu" aria-hidden="true"></iconify-icon>
+          </button>
+        </nav>
+
+        <div id="landing-mobile-drawer" class="landing-mobile-drawer hidden">
+          <a href="#upcoming" class="landing-mobile-link">Programme <iconify-icon icon="lucide:chevron-right" aria-hidden="true"></iconify-icon></a>
+          <a href="#about" class="landing-mobile-link">System <iconify-icon icon="lucide:chevron-right" aria-hidden="true"></iconify-icon></a>
+          <a href="#platform" class="landing-mobile-link">How It Works <iconify-icon icon="lucide:chevron-right" aria-hidden="true"></iconify-icon></a>
+          <a href="#roles" class="landing-mobile-link">Roles <iconify-icon icon="lucide:chevron-right" aria-hidden="true"></iconify-icon></a>
+          <div class="landing-mobile-actions">
+            <a href="pages/login.html" class="btn btn-outline">Sign In</a>
+            <a href="pages/student/events.html" class="btn btn-primary">Explore Events</a>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content">
+        <!-- Hero Section -->
+        <section class="landing-hero-section" aria-labelledby="hero-heading">
+          <div class="landing-hero-grid">
+            <div>
+              <span class="landing-eyebrow-pill">
+                <span class="status-dot" aria-hidden="true"></span>
+                Spring Term · 2025
+              </span>
+              <h1 id="hero-heading" class="landing-hero-title">
+                Where campus events <em>come together.</em>
+              </h1>
+              <p class="landing-hero-desc">
+                Discover lectures, organize society gatherings, manage approvals, and bring the college community together in one calm, considered place.
+              </p>
+              <div class="landing-hero-actions">
+                <a href="pages/student/events.html" class="btn btn-primary btn-lg">
+                  Explore Events <iconify-icon icon="lucide:arrow-right" aria-hidden="true"></iconify-icon>
+                </a>
+                <a href="pages/login.html" class="btn btn-outline btn-lg">Sign In</a>
+                <a href="pages/register.html" class="btn btn-link">Create account</a>
+              </div>
+
+              <dl class="landing-stats-strip" aria-label="Campus programme overview">
+                <div class="landing-stat-item">
+                  <dt class="landing-stat-label">Open Events</dt>
+                  <dd id="stat-events-count" class="landing-stat-num">05</dd>
+                </div>
+                <div class="landing-stat-item">
+                  <dt class="landing-stat-label">Available Seats</dt>
+                  <dd id="stat-seats-count" class="landing-stat-num">178</dd>
+                </div>
+                <div class="landing-stat-item">
+                  <dt class="landing-stat-label">Active Clubs</dt>
+                  <dd id="stat-clubs-count" class="landing-stat-num">05</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="landing-hero-visual">
+              <figure class="landing-hero-figure">
+                <div class="landing-hero-img-wrap">
+                  <img
+                    src="https://uxmagic.blob.core.windows.net/public/agent-images/campus-hero-1790227035180-1mm9zcg4ko.png"
+                    alt="Students and faculty gathering for an evening event in a historic college quadrangle"
+                    width="1216"
+                    height="768"
+                    fetchpriority="high"
+                    decoding="async"
+                  />
+                </div>
+                <figcaption class="landing-hero-figcaption">
+                  <span class="eyebrow-mono">Spring programme · Alderwick College</span>
+                  <span class="badge badge-accent">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span>In session</span>
+                  </span>
+                </figcaption>
+              </figure>
+
+              <a id="featured-event-card" href="pages/student/event-details.html?id=evt-001" class="landing-featured-card">
+                <div>
+                  <span class="eyebrow">Next up on campus</span>
+                  <h2 id="featured-event-title" class="section-title mt-1">The Power of Youth Voices</h2>
+                  <div class="landing-featured-meta">
+                    <span><iconify-icon icon="lucide:calendar" aria-hidden="true"></iconify-icon> <span id="featured-event-date">Fri, 25 Apr 2025</span></span>
+                    <span><iconify-icon icon="lucide:map-pin" aria-hidden="true"></iconify-icon> <span id="featured-event-venue">Main Auditorium</span></span>
+                  </div>
+                </div>
+                <span class="btn btn-outline-tertiary btn-sm">
+                  View Event <iconify-icon icon="lucide:arrow-up-right" aria-hidden="true"></iconify-icon>
+                </span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Live Programme Preview -->
+        <section id="upcoming" class="landing-upcoming-section landing-anchor" aria-labelledby="upcoming-heading">
+          <div class="landing-container">
+            <div class="landing-section-header">
+              <div>
+                <p class="eyebrow">Live Campus Calendar</p>
+                <h2 id="upcoming-heading" class="landing-section-title">Upcoming on the programme.</h2>
+              </div>
+              <a href="pages/student/events.html" class="btn btn-link">
+                View full programme <iconify-icon icon="lucide:arrow-right" aria-hidden="true"></iconify-icon>
+              </a>
+            </div>
+
+            <div class="landing-filter-bar">
+              <div class="landing-filter-pills" role="tablist" aria-label="Filter upcoming events by category">
+                <button type="button" role="tab" aria-selected="true" class="landing-filter-pill landing-filter-pill--active" data-filter="All">All</button>
+                <button type="button" role="tab" aria-selected="false" class="landing-filter-pill" data-filter="Seminar">Seminar</button>
+                <button type="button" role="tab" aria-selected="false" class="landing-filter-pill" data-filter="Cultural">Cultural</button>
+                <button type="button" role="tab" aria-selected="false" class="landing-filter-pill" data-filter="Workshop">Workshop</button>
+                <button type="button" role="tab" aria-selected="false" class="landing-filter-pill" data-filter="Forum">Forum</button>
+              </div>
+              <span id="landing-events-count" class="eyebrow-mono">Showing 3 upcoming gatherings</span>
+            </div>
+
+            <div id="landing-events-grid" class="landing-events-grid" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- About / Editorial Thesis Section -->
+        <section id="about" class="landing-about-section landing-anchor" aria-labelledby="about-heading">
+          <div class="landing-about-grid">
+            <div>
+              <p class="eyebrow">One considered system</p>
+              <h2 id="about-heading" class="landing-about-title">From first notice to final applause.</h2>
+            </div>
+            <div>
+              <p class="landing-about-text">
+                Obsidian Ledger Events gives every part of the college a shared, thoughtful place to shape the gatherings that make an academic community feel alive.
+              </p>
+              <div class="landing-about-pillars">
+                <div class="landing-pillar-box">
+                  <p class="landing-pillar-title">
+                    <iconify-icon icon="lucide:ticket" class="text-tertiary" aria-hidden="true"></iconify-icon>
+                    Verified QR Attendance
+                  </p>
+                  <p class="landing-pillar-desc">Instant digital passes for students and live entrance check-in for society leads.</p>
+                </div>
+                <div class="landing-pillar-box">
+                  <p class="landing-pillar-title">
+                    <iconify-icon icon="lucide:file-check-2" class="text-tertiary" aria-hidden="true"></iconify-icon>
+                    Transparent Approvals
+                  </p>
+                  <p class="landing-pillar-desc">Clear venue, budget, and faculty sign-off trails so nothing gets lost before opening night.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4-Step Platform Lifecycle -->
+        <section id="platform" class="landing-feature-section landing-anchor" aria-labelledby="platform-heading">
+          <div class="landing-container">
+            <div class="landing-section-header">
+              <div>
+                <p class="eyebrow">A college-wide platform</p>
+                <h2 id="platform-heading" class="landing-section-title">Everything around a gathering, in its place.</h2>
+              </div>
+              <p class="landing-section-lead">
+                A clear path for each event—from a student’s first discovery to institutional approval and the room itself.
+              </p>
+            </div>
+
+            <div class="landing-feature-grid">
+              <article class="landing-feature-card">
+                <div class="landing-feature-icon bg-accent">
+                  <iconify-icon icon="lucide:compass" aria-hidden="true"></iconify-icon>
+                </div>
+                <p class="eyebrow mt-4">01</p>
+                <h3>Discover Events</h3>
+                <p>A living programme for lectures, performances, clubs, and campus traditions.</p>
+              </article>
+
+              <article class="landing-feature-card">
+                <div class="landing-feature-icon bg-primary">
+                  <iconify-icon icon="lucide:calendar-plus" aria-hidden="true"></iconify-icon>
+                </div>
+                <p class="eyebrow mt-4">02</p>
+                <h3>Organize Events</h3>
+                <p>Shape a considered brief, reserve the right room, and bring collaborators together.</p>
+              </article>
+
+              <article class="landing-feature-card">
+                <div class="landing-feature-icon bg-secondary">
+                  <iconify-icon icon="lucide:shield-check" aria-hidden="true"></iconify-icon>
+                </div>
+                <p class="eyebrow mt-4">03</p>
+                <h3>Manage Approvals</h3>
+                <p>Keep programme, venue, and academic sign-off visible and accountable.</p>
+              </article>
+
+              <article class="landing-feature-card">
+                <div class="landing-feature-icon bg-tertiary">
+                  <iconify-icon icon="lucide:users" aria-hidden="true"></iconify-icon>
+                </div>
+                <p class="eyebrow mt-4">04</p>
+                <h3>Participate</h3>
+                <p>Reserve a place, share the moment, and find a fuller life beyond the timetable.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Interactive Roles Section -->
+        <section id="roles" class="landing-roles-section landing-anchor" aria-labelledby="roles-heading">
+          <div class="landing-container">
+            <div class="landing-section-header">
+              <div>
+                <p class="eyebrow">A shared campus language</p>
+                <h2 id="roles-heading" class="landing-section-title">Built for every role.</h2>
+              </div>
+              <p class="landing-section-lead">
+                Select a seat to inspect how each member of the campus community experiences the programme.
+              </p>
+            </div>
+
+            <div class="landing-roles-grid" role="tablist" aria-label="Campus roles">
+              <button type="button" role="tab" aria-selected="true" class="landing-role-card landing-role-card--active" data-role="student">
+                <iconify-icon icon="lucide:book-open" class="landing-role-card-icon" aria-hidden="true"></iconify-icon>
+                <h3>Student</h3>
+                <p>Find a place in the programme.</p>
+              </button>
+
+              <button type="button" role="tab" aria-selected="false" class="landing-role-card" data-role="president">
+                <iconify-icon icon="lucide:landmark" class="landing-role-card-icon" aria-hidden="true"></iconify-icon>
+                <h3>President</h3>
+                <p>Lead a society with clarity.</p>
+              </button>
+
+              <button type="button" role="tab" aria-selected="false" class="landing-role-card" data-role="teacher">
+                <iconify-icon icon="lucide:graduation-cap" class="landing-role-card-icon" aria-hidden="true"></iconify-icon>
+                <h3>Teacher</h3>
+                <p>Bring learning into the room.</p>
+              </button>
+
+              <button type="button" role="tab" aria-selected="false" class="landing-role-card" data-role="director">
+                <iconify-icon icon="lucide:briefcase-business" class="landing-role-card-icon" aria-hidden="true"></iconify-icon>
+                <h3>Academic Director</h3>
+                <p>Steward the academic calendar.</p>
+              </button>
+
+              <button type="button" role="tab" aria-selected="false" class="landing-role-card" data-role="admin">
+                <iconify-icon icon="lucide:settings" class="landing-role-card-icon" aria-hidden="true"></iconify-icon>
+                <h3>Admin</h3>
+                <p>Keep every detail accountable.</p>
+              </button>
+            </div>
+
+            <div id="role-spotlight" class="landing-role-spotlight" role="tabpanel" aria-live="polite">
+              <div>
+                <p id="role-spotlight-eyebrow" class="eyebrow">Student Workspace</p>
+                <h3 id="role-spotlight-title" class="section-title mt-1">Discover, register, and carry your verified credentials.</h3>
+                <div id="role-spotlight-bullets" class="landing-role-bullets">
+                  <span class="landing-role-bullet"><iconify-icon icon="lucide:check" class="text-tertiary" aria-hidden="true"></iconify-icon> One-click registration &amp; waitlist tracking</span>
+                  <span class="landing-role-bullet"><iconify-icon icon="lucide:check" class="text-tertiary" aria-hidden="true"></iconify-icon> Instant QR entrance tickets</span>
+                  <span class="landing-role-bullet"><iconify-icon icon="lucide:check" class="text-tertiary" aria-hidden="true"></iconify-icon> Attendance &amp; certificate archive</span>
+                </div>
+              </div>
+              <a id="role-spotlight-cta" href="pages/student/dashboard.html" class="btn btn-primary">
+                Open Student Portal <iconify-icon icon="lucide:arrow-right" aria-hidden="true"></iconify-icon>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- High-Contrast Call to Action Banner -->
+        <section class="landing-cta-section" aria-labelledby="cta-heading">
+          <div class="landing-cta-box">
+            <div class="landing-cta-ring-1" aria-hidden="true"></div>
+            <div class="landing-cta-ring-2" aria-hidden="true"></div>
+            <div class="landing-cta-inner">
+              <p class="landing-cta-eyebrow">Obsidian Ledger Events</p>
+              <h2 id="cta-heading" class="landing-cta-title">Your next campus experience starts here.</h2>
+              <p class="landing-cta-desc">
+                Find the gathering that changes your week—or make the one the college remembers.
+              </p>
+              <div class="landing-cta-actions">
+                <a href="pages/student/events.html" class="btn btn-primary btn-lg">
+                  Explore Events <iconify-icon icon="lucide:arrow-right" aria-hidden="true"></iconify-icon>
+                </a>
+                <a href="pages/register.html" class="btn btn-outline-light btn-lg">Create Student Account</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Structured Footer -->
+      <footer class="landing-footer">
+        <div class="landing-footer-grid">
+          <div>
+            <a href="index.html" class="landing-brand">
+              <span class="landing-brand-badge" aria-hidden="true">O</span>
+              <span>
+                <span class="landing-brand-title">Obsidian Ledger</span>
+                <span class="landing-brand-sub">Events</span>
+              </span>
+            </a>
+            <p class="landing-footer-desc">
+              A calm institutional ledger for college gatherings, student societies, venue coordination, and verified participation.
+            </p>
+          </div>
+
+          <div>
+            <p class="landing-footer-heading">Programme</p>
+            <ul class="landing-footer-list">
+              <li><a href="#upcoming">Upcoming Events</a></li>
+              <li><a href="pages/student/events.html">Discover Catalogue</a></li>
+              <li><a href="#platform">How It Works</a></li>
+              <li><a href="#roles">Campus Roles</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="landing-footer-heading">Account</p>
+            <ul class="landing-footer-list">
+              <li><a href="pages/login.html">Sign In</a></li>
+              <li><a href="pages/register.html">Create Account</a></li>
+              <li><a href="pages/student/dashboard.html">Student Dashboard</a></li>
+              <li><a href="pages/shared/notifications.html">Notifications</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="landing-footer-bottom">
+          <p>© 2025 Obsidian Ledger Events · Alderwick College</p>
+          <p class="eyebrow-mono">Institutional Event Operations</p>
+        </div>
+      </footer>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/landing.js"></script>
+  </body>
+</html>
