@@ -56,12 +56,19 @@
 
 .auth-hero--register {
   width: 100%;
+  min-height: 24.375rem;
 }
 
 @media (min-width: 1024px) {
   .auth-hero--register {
     width: 48%;
+    min-height: 100vh;
   }
+}
+
+.auth-hero .eyebrow-mono {
+  color: var(--tertiary-foreground);
+  opacity: 0.85;
 }
 
 .auth-hero-bg {
@@ -344,6 +351,16 @@
   gap: 0.75rem;
   font-size: 0.875rem;
   color: var(--foreground);
+}
+
+.auth-checkbox-label--terms {
+  align-items: flex-start;
+  padding-top: 0.25rem;
+  line-height: 1.5rem;
+}
+
+.auth-checkbox-label--terms .auth-checkbox {
+  margin-top: 0.25rem;
 }
 
 .auth-checkbox {
