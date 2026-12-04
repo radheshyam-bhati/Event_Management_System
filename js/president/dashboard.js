@@ -252,7 +252,18 @@
       }
     }
 
-    assignedEvents = Array.isArray(presidentEvents) ? presidentEvents : [];
+    let localDrafts = [];
+    try {
+      const rawDrafts = localStorage.getItem("ems_president_drafts");
+      const parsed = rawDrafts ? JSON.parse(rawDrafts) : [];
+      if (Array.isArray(parsed)) localDrafts = parsed;
+    } catch (_err) {
+      localDrafts = [];
+    }
+
+    const baseEvents = Array.isArray(presidentEvents) ? presidentEvents : [];
+    const baseIds = new Set(baseEvents.map((e) => e.id));
+    assignedEvents = [...localDrafts.filter((d) => d && !baseIds.has(d.id)), ...baseEvents];
 
     const totalActive = assignedEvents.length;
     const totalUpcoming = assignedEvents.filter((e) => Boolean(e.upcoming)).length;

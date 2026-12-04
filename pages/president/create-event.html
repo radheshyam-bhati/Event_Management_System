@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Create a new campus event dossier with title, description, category, capacity, schedule, venue, and live student portal preview."
+    />
+    <title>Create Event — Obsidian Ledger</title>
+    <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js" defer></script>
+    <link rel="stylesheet" href="../../css/main.css" />
+    <link rel="stylesheet" href="../../css/pages/president.css" />
+  </head>
+  <body class="theme-president">
+    <a href="#main-content" class="pres-skip-link">Skip to main content</a>
+
+    <div class="app-shell">
+      <header class="pres-create-header">
+        <a href="dashboard.html" class="pres-create-brand" aria-label="Back to President Dashboard">
+          <span class="pres-create-mark" aria-hidden="true">O</span>
+          <span class="pres-create-brand-name">Obsidian Ledger</span>
+        </a>
+
+        <p id="create-stage-badge" class="pres-create-stage">Create an event · Draft</p>
+
+        <button type="button" id="btn-save-exit" class="pres-exit-btn">Save &amp; exit</button>
+      </header>
+
+      <main id="main-content" class="pres-create-main">
+        <div class="pres-create-layout">
+          <section aria-labelledby="create-event-heading">
+            <div class="pres-create-head">
+              <div>
+                <p class="eyebrow">New event dossier</p>
+                <h1 id="create-event-heading" class="pres-create-title">Create Event</h1>
+              </div>
+              <span class="pres-step-counter">STEP 01 / 03</span>
+            </div>
+
+            <form
+              id="create-event-form"
+              action="budget.html"
+              method="GET"
+              aria-labelledby="create-event-heading"
+              novalidate
+            >
+              <div class="pres-dossier-card">
+                <!-- Section 1: Basic Information -->
+                <fieldset class="pres-dossier-fieldset">
+                  <legend class="sr-only">Basic information</legend>
+                  <div class="pres-section-head">
+                    <span class="pres-step-num pres-step-num--primary" aria-hidden="true">1</span>
+                    <div>
+                      <h2 class="pres-section-heading">Basic information</h2>
+                      <p class="pres-section-sub">The essentials students will use to decide.</p>
+                    </div>
+                  </div>
+
+                  <div class="pres-section-body">
+                    <div class="pres-field">
+                      <label for="event-title" class="pres-field-label">
+                        Event title <span class="pres-required-mark" aria-hidden="true">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        id="event-title"
+                        name="title"
+                        class="pres-input"
+                        value="Nocturne ’24 — Annual Arts Evening"
+                        placeholder="e.g. Nocturne ’24 — Annual Arts Evening"
+                        minlength="3"
+                        maxlength="120"
+                        enterkeyhint="next"
+                        aria-describedby="event-title-error"
+                        required
+                      />
+                      <span id="event-title-error" class="pres-field-error" hidden></span>
+                    </div>
+
+                    <div class="pres-field">
+                      <label for="event-description" class="pres-field-label">
+                        Description <span class="pres-required-mark" aria-hidden="true">*</span>
+                      </label>
+                      <textarea
+                        id="event-description"
+                        name="description"
+                        class="pres-textarea"
+                        placeholder="Describe what attendees will experience, key speakers, and highlights..."
+                        minlength="20"
+                        maxlength="750"
+                        aria-describedby="event-desc-count event-desc-error"
+                        required
+                      >An evening of student performance, original music, and collaborative art across the college.</textarea>
+                      <div class="pres-field-footer">
+                        <span id="event-desc-count" class="pres-field-hint">91 / 750 characters</span>
+                        <span id="event-desc-error" class="pres-field-error" hidden></span>
+                      </div>
+                    </div>
+
+                    <div class="pres-grid-2">
+                      <div class="pres-field">
+                        <label for="event-category" class="pres-field-label">
+                          Category <span class="pres-required-mark" aria-hidden="true">*</span>
+                        </label>
+                        <select
+                          id="event-category"
+                          name="category"
+                          class="pres-select"
+                          aria-describedby="event-category-error"
+                          required
+                        >
+                          <option value="Cultural" selected>Cultural</option>
+                          <option value="Academic">Academic</option>
+                          <option value="Workshop">Workshop</option>
+                          <option value="Technical">Technical</option>
+                          <option value="Seminar">Seminar</option>
+                          <option value="Sports">Sports</option>
+                        </select>
+                        <span id="event-category-error" class="pres-field-error" hidden></span>
+                      </div>
+
+                      <div class="pres-field">
+                        <label for="event-capacity" class="pres-field-label">
+                          Maximum capacity <span class="pres-required-mark" aria-hidden="true">*</span>
+                        </label>
+                        <input
+                          type="number"
+                          id="event-capacity"
+                          name="capacity"
+                          class="pres-input pres-input--mono"
+                          value="150"
+                          placeholder="150"
+                          min="1"
+                          max="5000"
+                          inputmode="numeric"
+                          enterkeyhint="next"
+                          aria-describedby="event-capacity-error"
+                          required
+                        />
+                        <span id="event-capacity-error" class="pres-field-error" hidden></span>
+                      </div>
+                    </div>
+
+                    <div class="pres-capacity-note">
+                      <iconify-icon icon="lucide:info" class="text-tertiary shrink-0 mt-1" aria-hidden="true"></iconify-icon>
+                      <p>
+                        <span class="font-semibold">Capacity note.</span> Students automatically join the waitlist once capacity is reached.
+                      </p>
+                    </div>
+                  </div>
+                </fieldset>
+
+                <!-- Section 2: Schedule & Venue -->
+                <fieldset class="pres-dossier-fieldset">
+                  <legend class="sr-only">Schedule and venue</legend>
+                  <div class="pres-section-head pres-section-head--plain">
+                    <span class="pres-step-num pres-step-num--secondary" aria-hidden="true">2</span>
+                    <div>
+                      <h2 class="pres-section-heading">Schedule &amp; venue</h2>
+                      <p class="pres-section-sub">Confirm campus availability before submitting.</p>
+                    </div>
+                  </div>
+
+                  <div class="pres-section-body">
+                    <div class="pres-grid-3">
+                      <div class="pres-field">
+                        <label for="event-date" class="pres-field-label">
+                          Date <span class="pres-required-mark" aria-hidden="true">*</span>
+                        </label>
+                        <input
+                          type="date"
+                          id="event-date"
+                          name="date"
+                          class="pres-input"
+                          value="2024-09-21"
+                          aria-describedby="event-date-error"
+                          required
+                        />
+                        <span id="event-date-error" class="pres-field-error" hidden></span>
+                      </div>
+
+                      <div class="pres-field">
+                        <label for="event-time" class="pres-field-label">
+                          Start <span class="pres-required-mark" aria-hidden="true">*</span>
+                        </label>
+                        <input
+                          type="time"
+                          id="event-time"
+                          name="time"
+                          class="pres-input pres-input--mono"
+                          value="17:00"
+                          aria-describedby="event-time-error"
+                          required
+                        />
+                        <span id="event-time-error" class="pres-field-error" hidden></span>
+                      </div>
+
+                      <div class="pres-field">
+                        <label for="event-venue" class="pres-field-label">
+                          Venue <span class="pres-required-mark" aria-hidden="true">*</span>
+                        </label>
+                        <select
+                          id="event-venue"
+                          name="venue"
+                          class="pres-select"
+                          aria-describedby="event-venue-error"
+                          required
+                        >
+                          <option value="Main Hall" selected>Main Hall</option>
+                          <option value="Main Auditorium">Main Auditorium</option>
+                          <option value="Innovation Studio">Innovation Studio</option>
+                          <option value="Block C Lab">Block C Lab</option>
+                          <option value="Heritage Room">Heritage Room</option>
+                          <option value="Studio 2">Studio 2</option>
+                          <option value="Amphitheatre">Amphitheatre</option>
+                          <option value="Founder’s Quad">Founder’s Quad</option>
+                        </select>
+                        <span id="event-venue-error" class="pres-field-error" hidden></span>
+                      </div>
+                    </div>
+                  </div>
+                </fieldset>
+
+                <!-- Section 3: Personnel -->
+                <fieldset class="pres-dossier-fieldset">
+                  <legend class="sr-only">Personnel</legend>
+                  <div class="pres-section-head pres-section-head--plain">
+                    <span class="pres-step-num pres-step-num--secondary" aria-hidden="true">3</span>
+                    <div>
+                      <h2 class="pres-section-heading">Personnel</h2>
+                      <p class="pres-section-sub">Assigned by event category and faculty workload.</p>
+                    </div>
+                  </div>
+
+                  <div class="pres-section-body">
+                    <div class="pres-grid-2">
+                      <div class="pres-personnel-card">
+                        <p class="pres-personnel-role">Organizer</p>
+                        <p id="pres-organizer-name" class="pres-personnel-name">Aarav Sharma · President</p>
+                      </div>
+                      <div class="pres-personnel-card">
+                        <p class="pres-personnel-role">Assigned reviewer</p>
+                        <p id="pres-reviewer-name" class="pres-personnel-name">Prof. Sarah Jenkins · Teacher</p>
+                      </div>
+                    </div>
+                  </div>
+                </fieldset>
+              </div>
+
+              <!-- Sticky Form Action Bar -->
+              <div class="pres-action-bar">
+                <p id="create-form-status" class="pres-form-status" role="status" aria-live="polite"></p>
+                <div class="pres-action-buttons">
+                  <button type="button" id="btn-save-draft" class="pres-btn-secondary">Save Draft</button>
+                  <button type="submit" id="btn-continue-budget" class="pres-btn-primary">
+                    <span>Continue to Budget</span>
+                    <iconify-icon icon="lucide:arrow-right" aria-hidden="true"></iconify-icon>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </section>
+
+          <!-- Sticky Student Portal Live Preview -->
+          <aside class="pres-preview-aside" aria-label="Live student portal preview">
+            <article class="pres-preview-card">
+              <div class="pres-preview-banner" aria-hidden="true">
+                <iconify-icon id="preview-icon" icon="lucide:mic-2"></iconify-icon>
+              </div>
+
+              <div class="pres-preview-body">
+                <p class="pres-preview-eyebrow">Student portal preview</p>
+                <h2 id="preview-title" class="pres-preview-title">Nocturne ’24 — Annual Arts Evening</h2>
+                <span id="preview-category" class="pres-preview-badge">Cultural</span>
+                <p id="preview-description" class="pres-preview-desc">
+                  An evening of student performance, original music, and collaborative art across the college.
+                </p>
+
+                <div class="pres-preview-meta">
+                  <p class="pres-preview-meta-row">
+                    <iconify-icon icon="lucide:calendar" class="pres-preview-meta-icon" aria-hidden="true"></iconify-icon>
+                    <span id="preview-datetime">21 September 2024 · 5:00 PM</span>
+                  </p>
+                  <p class="pres-preview-meta-row">
+                    <iconify-icon icon="lucide:map-pin" class="pres-preview-meta-icon" aria-hidden="true"></iconify-icon>
+                    <span id="preview-venue">Main Hall</span>
+                  </p>
+                  <p class="pres-preview-meta-row">
+                    <iconify-icon icon="lucide:users" class="pres-preview-meta-icon" aria-hidden="true"></iconify-icon>
+                    <span><span id="preview-capacity" class="font-mono">0 / 150</span> registered</span>
+                  </p>
+                </div>
+
+                <div class="pres-preview-note">
+                  Your poster and approved details will appear here after submission.
+                </div>
+              </div>
+            </article>
+          </aside>
+        </div>
+      </main>
+    </div>
+
+    <script src="../../js/config.js"></script>
+    <script src="../../js/app.js"></script>
+    <script src="../../js/president/create-event.js"></script>
+  </body>
+</html>
