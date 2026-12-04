@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In — Obsidian Ledger Events</title>
+    <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="stylesheet" href="../css/pages/auth.css" />
+  </head>
+  <body>
+    <div class="auth-split">
+      <!-- Left Hero Banner -->
+      <section class="auth-hero auth-hero--login" aria-labelledby="welcome-title">
+        <img
+          src="https://uxmagic.blob.core.windows.net/public/agent-images/login-campus-architecture-1790227279531-5y92qmrs1ui.png"
+          alt="Students gathering in a historic college courtyard at dusk"
+          class="auth-hero-bg"
+          width="768"
+          height="1104"
+        />
+        <div class="auth-hero-overlay"></div>
+
+        <div class="auth-hero-content">
+          <a href="../index.html" class="auth-brand" aria-label="Obsidian Ledger Events home">
+            <span class="auth-brand-logo">O</span>
+            <span class="auth-brand-text">
+              <span class="auth-brand-title">Obsidian Ledger</span>
+              <span class="auth-brand-sub">Events</span>
+            </span>
+          </a>
+
+          <div class="auth-hero-body">
+            <p class="eyebrow-mono">College events, considered</p>
+            <h1 id="welcome-title" class="auth-hero-title">Welcome back.</h1>
+            <p class="auth-hero-desc">Return to the programme, the people, and the details that bring college events into focus.</p>
+          </div>
+
+          <div class="auth-hero-footer">
+            <span class="sidebar-brand-icon sidebar-brand-icon--primary">
+              <iconify-icon icon="lucide:calendar-days"></iconify-icon>
+            </span>
+            <p class="eyebrow-mono">The college programme, in one place</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Form Area -->
+      <main class="auth-main">
+        <div class="auth-form-wrap">
+          <div class="auth-header">
+            <p class="eyebrow">Secure access</p>
+            <h2 class="auth-title">Sign in</h2>
+            <p class="auth-subtitle">Use your college email or issued College ID to continue.</p>
+          </div>
+
+          <form id="login-form" class="auth-form" aria-label="Sign in to Obsidian Ledger Events">
+            <div class="auth-field-group">
+              <label for="college-id" class="auth-label">Email / College ID</label>
+              <input
+                id="college-id"
+                name="college-id"
+                type="text"
+                required
+                placeholder="you@alderwick.edu or OL-20481"
+                class="auth-input"
+              />
+            </div>
+
+            <div class="auth-field-group">
+              <div class="auth-label-row">
+                <label for="password" class="auth-label">Password</label>
+                <a href="#" class="btn-link">Forgot password?</a>
+              </div>
+              <div class="auth-input-wrap">
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  required
+                  placeholder="Enter your password"
+                  class="auth-input auth-input--with-btn"
+                />
+                <button
+                  type="button"
+                  id="toggle-password"
+                  aria-label="Show password"
+                  class="auth-input-btn"
+                >
+                  <iconify-icon icon="lucide:eye"></iconify-icon>
+                </button>
+              </div>
+            </div>
+
+            <label class="auth-checkbox-label">
+              <input type="checkbox" name="remember" class="auth-checkbox" />
+              <span>Remember me on this device</span>
+            </label>
+
+            <button type="submit" class="auth-submit-btn">
+              Sign In <iconify-icon icon="lucide:arrow-right" class="text-base"></iconify-icon>
+            </button>
+          </form>
+
+          <div id="login-alert" class="auth-alert hidden" role="alert">
+            <iconify-icon icon="lucide:circle-alert" class="auth-alert-icon"></iconify-icon>
+            <div>
+              <p class="text-sm font-semibold">Unable to sign in</p>
+              <p class="text-sm text-muted mt-1">The email or password you entered is incorrect.</p>
+            </div>
+          </div>
+
+          <div class="auth-footer">
+            Don’t have an account? <a href="register.html" class="font-bold text-tertiary">Create an account</a>
+          </div>
+
+          <p class="auth-subfooter">Institutional access · Obsidian Ledger Events</p>
+        </div>
+      </main>
+    </div>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/auth/login.js"></script>
+  </body>
+</html>

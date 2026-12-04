@@ -360,6 +360,7 @@
   width: 100%;
   align-items: center;
   justify-content: center;
+  gap: 0.5rem;
   border-radius: var(--radius-xl);
   background-color: var(--primary);
   padding: 0 1.25rem;
@@ -384,6 +385,10 @@
   border: 1px solid var(--destructive);
   background-color: var(--card);
   padding: 1rem;
+}
+
+.auth-alert.hidden {
+  display: none;
 }
 
 .auth-alert-icon {
@@ -1610,6 +1615,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
