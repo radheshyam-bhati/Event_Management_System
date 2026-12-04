@@ -1,0 +1,16 @@
+{
+  "summary": {
+    "currency": "₹",
+    "totalAllocated": 85000,
+    "totalUsed": 48500,
+    "usedLabel": "₹48,500",
+    "usedMeta": "Across completed events."
+  },
+  "events": [
+    { "eventId": "evt-pres-001", "allocated": 25000, "spent": 16200, "status": "approved" },
+    { "eventId": "evt-pres-002", "allocated": 18000, "spent": 12800, "status": "approved" },
+    { "eventId": "evt-pres-003", "allocated": 22000, "spent": 14500, "status": "approved" },
+    { "eventId": "evt-pres-004", "allocated": 12000, "spent": 5000, "status": "pending" },
+    { "eventId": "evt-pres-005", "allocated": 8000, "spent": 0, "status": "draft" }
+  ]
+}

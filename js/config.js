@@ -23,7 +23,9 @@
       attendance: "/student/attendance",
       certificates: "/student/certificates",
       gallery: "/gallery",
-      notifications: "/notifications"
+      notifications: "/notifications",
+      budgets: "/president/budgets",
+      presidentEvents: "/president/events"
     },
     MOCK_FILES: {
       users: "users.json",
@@ -33,7 +35,9 @@
       attendance: "attendance.json",
       certificates: "certificates.json",
       gallery: "gallery.json",
-      notifications: "notifications.json"
+      notifications: "notifications.json",
+      budgets: "budgets.json",
+      presidentEvents: "president-events.json"
     }
   };
 })(window);

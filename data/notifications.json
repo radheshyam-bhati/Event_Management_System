@@ -1,3 +1,4 @@
 [
-  { "id": "notif-001", "userId": "u-stu-001", "read": false }
+  { "id": "notif-001", "userId": "u-stu-001", "read": false },
+  { "id": "notif-002", "userId": "u-pres-001", "read": false }
 ]

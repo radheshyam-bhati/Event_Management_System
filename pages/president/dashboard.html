@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Student President workspace for managing assigned campus events, approval pipelines, registrations, and quick stats."
+    />
+    <title>President Dashboard — Obsidian Ledger</title>
+    <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js" defer></script>
+    <link rel="stylesheet" href="../../css/main.css" />
+    <link rel="stylesheet" href="../../css/pages/president.css" />
+  </head>
+  <body class="theme-president">
+    <a href="#main-content" class="pres-skip-link">Skip to main content</a>
+
+    <div class="app-shell">
+      <div class="app-body">
+        <!-- Desktop Sidebar -->
+        <aside class="pres-sidebar" aria-label="President navigation">
+          <a href="dashboard.html" class="pres-brand">
+            <span class="pres-brand-mark" aria-hidden="true">O</span>
+            <span>
+              <span class="pres-brand-title">Obsidian Ledger</span>
+              <span class="pres-brand-sub">PRESIDENT PANEL</span>
+            </span>
+          </a>
+
+          <nav class="pres-nav" aria-label="President primary menu">
+            <a href="dashboard.html" class="pres-nav-link pres-nav-link--active" aria-current="page">
+              <iconify-icon icon="lucide:layout-dashboard" class="pres-nav-icon" aria-hidden="true"></iconify-icon>
+              <span>Dashboard</span>
+            </a>
+            <a href="#assigned-events" class="pres-nav-link">
+              <iconify-icon icon="lucide:calendar" class="pres-nav-icon" aria-hidden="true"></iconify-icon>
+              <span>My events</span>
+            </a>
+            <a href="create-event.html" class="pres-nav-link">
+              <iconify-icon icon="lucide:plus" class="pres-nav-icon" aria-hidden="true"></iconify-icon>
+              <span>Create event</span>
+            </a>
+            <a href="registrations.html" class="pres-nav-link">
+              <iconify-icon icon="lucide:inbox" class="pres-nav-icon" aria-hidden="true"></iconify-icon>
+              <span>Registrations</span>
+            </a>
+            <a href="attendance.html" class="pres-nav-link">
+              <iconify-icon icon="lucide:scan-line" class="pres-nav-icon" aria-hidden="true"></iconify-icon>
+              <span>Attendance</span>
+            </a>
+            <a href="statistics.html" class="pres-nav-link">
+              <iconify-icon icon="lucide:file-text" class="pres-nav-icon" aria-hidden="true"></iconify-icon>
+              <span>Reports</span>
+            </a>
+          </nav>
+
+          <a href="../shared/profile.html" class="pres-sidebar-profile">
+            <img
+              data-user-avatar
+              src="https://randomuser.me/api/portraits/men/32.jpg"
+              alt="Aarav Sharma profile portrait"
+              class="pres-profile-avatar"
+              width="40"
+              height="40"
+            />
+            <div>
+              <p data-user-fullname class="pres-profile-name">Aarav Sharma</p>
+              <p data-user-role class="pres-profile-role">Student President</p>
+            </div>
+          </a>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="main-area">
+          <header class="pres-topbar">
+            <button
+              type="button"
+              id="pres-menu-open"
+              class="pres-menu-btn"
+              aria-label="Open navigation menu"
+              aria-haspopup="dialog"
+              aria-controls="pres-nav-dialog"
+            >
+              <iconify-icon icon="lucide:menu" class="text-xl" aria-hidden="true"></iconify-icon>
+            </button>
+
+            <label class="pres-search-wrap">
+              <iconify-icon icon="lucide:search" aria-hidden="true"></iconify-icon>
+              <span class="sr-only">Search events, venues, or categories</span>
+              <input
+                type="search"
+                data-event-search
+                class="pres-search-input"
+                placeholder="Search events, students or ticket IDs"
+                autocomplete="off"
+              />
+            </label>
+
+            <div class="pres-topbar-right">
+              <a
+                href="../shared/notifications.html"
+                class="btn-icon"
+                aria-label="View notifications"
+              >
+                <iconify-icon icon="lucide:bell" class="text-xl" aria-hidden="true"></iconify-icon>
+                <span data-notification-dot class="notif-dot hidden"></span>
+              </a>
+              <span id="pres-ay-label" class="pres-ay-label">AY 2024–25</span>
+            </div>
+          </header>
+
+          <main id="main-content" class="pres-content">
+            <!-- Greeting & Primary CTA -->
+            <section class="pres-hero" aria-labelledby="pres-greeting-heading">
+              <div>
+                <p id="pres-workspace-date" class="eyebrow">President workspace · 19 September 2024</p>
+                <h1 id="pres-greeting-heading" class="pres-hero-title">Good morning, Aarav!</h1>
+                <p class="pres-hero-subtitle">Plan, manage, and deliver successful college events.</p>
+              </div>
+              <a href="create-event.html" class="pres-create-btn">
+                <iconify-icon icon="lucide:plus" aria-hidden="true"></iconify-icon>
+                <span>Create Event</span>
+              </a>
+            </section>
+
+            <!-- Mobile Inline Search -->
+            <label class="pres-mobile-search">
+              <iconify-icon icon="lucide:search" aria-hidden="true"></iconify-icon>
+              <span class="sr-only">Search assigned events</span>
+              <input
+                type="search"
+                data-event-search
+                class="pres-search-input"
+                placeholder="Search events, venues or statuses..."
+                autocomplete="off"
+              />
+            </label>
+
+            <!-- Quick Stats -->
+            <section class="pres-kpi-grid" aria-label="Quick stats">
+              <article class="pres-kpi-card">
+                <p class="pres-kpi-label">Active events</p>
+                <p data-stat="activeEvents" class="pres-kpi-value">06</p>
+                <p class="pres-kpi-meta">Events currently being managed.</p>
+              </article>
+              <article class="pres-kpi-card">
+                <p class="pres-kpi-label">Upcoming</p>
+                <p data-stat="upcomingEvents" class="pres-kpi-value">03</p>
+                <p class="pres-kpi-meta">Next event in 2 days.</p>
+              </article>
+              <article class="pres-kpi-card">
+                <p class="pres-kpi-label">Registrations</p>
+                <p data-stat="totalRegistrations" class="pres-kpi-value">428</p>
+                <p class="pres-kpi-meta">Across active events.</p>
+              </article>
+              <article class="pres-kpi-card">
+                <p class="pres-kpi-label">Budget used</p>
+                <p data-stat="budgetUsed" class="pres-kpi-value">₹48,500</p>
+                <p data-stat="budgetMeta" class="pres-kpi-meta">Across completed events.</p>
+              </article>
+            </section>
+
+            <!-- Assigned Events -->
+            <section id="assigned-events" aria-labelledby="assigned-events-heading">
+              <div class="pres-events-header">
+                <div>
+                  <h2 id="assigned-events-heading" class="pres-events-title">My events</h2>
+                  <p id="pres-events-subtitle" class="pres-events-sub">
+                    Approval pipeline and operational health.
+                  </p>
+                </div>
+
+                <div
+                  id="pres-filter-group"
+                  class="pres-filter-group"
+                  role="group"
+                  aria-label="Filter assigned events by approval stage"
+                >
+                  <button
+                    type="button"
+                    class="pres-filter-pill"
+                    data-status-filter="All"
+                    aria-pressed="true"
+                  >
+                    <span>All</span>
+                    <span class="pres-filter-count" data-count-for="All">06</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="pres-filter-pill"
+                    data-status-filter="Draft"
+                    aria-pressed="false"
+                  >
+                    <span>Draft</span>
+                    <span class="pres-filter-count" data-count-for="Draft">01</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="pres-filter-pill"
+                    data-status-filter="With Teacher"
+                    aria-pressed="false"
+                  >
+                    <span>With Teacher</span>
+                    <span class="pres-filter-count" data-count-for="With Teacher">01</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="pres-filter-pill"
+                    data-status-filter="With Director"
+                    aria-pressed="false"
+                  >
+                    <span>With Director</span>
+                    <span class="pres-filter-count" data-count-for="With Director">01</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="pres-filter-pill"
+                    data-status-filter="Live"
+                    aria-pressed="false"
+                  >
+                    <span>Live</span>
+                    <span class="pres-filter-count" data-count-for="Live">03</span>
+                  </button>
+                </div>
+              </div>
+
+              <p id="pres-results-live" class="sr-only" aria-live="polite"></p>
+
+              <div id="pres-events-grid" class="pres-events-grid"></div>
+            </section>
+          </main>
+        </div>
+      </div>
+
+      <!-- Mobile Bottom Navigation -->
+      <nav class="pres-bottom-nav" aria-label="Mobile navigation">
+        <a href="dashboard.html" class="pres-bottom-link pres-bottom-link--active" aria-current="page">
+          <iconify-icon icon="lucide:house" aria-hidden="true"></iconify-icon>
+          <span>Home</span>
+        </a>
+        <a href="#assigned-events" class="pres-bottom-link">
+          <iconify-icon icon="lucide:calendar" aria-hidden="true"></iconify-icon>
+          <span>Events</span>
+        </a>
+        <a href="attendance.html" class="pres-bottom-link">
+          <iconify-icon icon="lucide:scan-line" aria-hidden="true"></iconify-icon>
+          <span>QR</span>
+        </a>
+        <a href="statistics.html" class="pres-bottom-link">
+          <iconify-icon icon="lucide:file-text" aria-hidden="true"></iconify-icon>
+          <span>Reports</span>
+        </a>
+        <a href="../shared/profile.html" class="pres-bottom-link">
+          <iconify-icon icon="lucide:user" aria-hidden="true"></iconify-icon>
+          <span>Profile</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Accessible Mobile / Tablet Navigation Drawer -->
+    <dialog id="pres-nav-dialog" class="pres-drawer" aria-label="President navigation drawer">
+      <div class="pres-drawer-inner">
+        <div class="pres-drawer-head">
+          <div class="flex items-center gap-3">
+            <span class="pres-brand-mark" aria-hidden="true">O</span>
+            <div>
+              <p class="pres-brand-title">Obsidian Ledger</p>
+              <p class="pres-brand-sub">PRESIDENT PANEL</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            id="pres-menu-close"
+            class="pres-drawer-close"
+            aria-label="Close navigation menu"
+          >
+            <iconify-icon icon="lucide:x" class="text-xl" aria-hidden="true"></iconify-icon>
+          </button>
+        </div>
+
+        <nav class="pres-nav" aria-label="President drawer menu">
+          <a href="dashboard.html" class="pres-nav-link pres-nav-link--active" aria-current="page">
+            <iconify-icon icon="lucide:layout-dashboard" class="pres-nav-icon" aria-hidden="true"></iconify-icon>
+            <span>Dashboard</span>
+          </a>
+          <a href="#assigned-events" class="pres-nav-link" data-drawer-close>
+            <iconify-icon icon="lucide:calendar" class="pres-nav-icon" aria-hidden="true"></iconify-icon>
+            <span>My events</span>
+          </a>
+          <a href="create-event.html" class="pres-nav-link">
+            <iconify-icon icon="lucide:plus" class="pres-nav-icon" aria-hidden="true"></iconify-icon>
+            <span>Create event</span>
+          </a>
+          <a href="registrations.html" class="pres-nav-link">
+            <iconify-icon icon="lucide:inbox" class="pres-nav-icon" aria-hidden="true"></iconify-icon>
+            <span>Registrations</span>
+          </a>
+          <a href="attendance.html" class="pres-nav-link">
+            <iconify-icon icon="lucide:scan-line" class="pres-nav-icon" aria-hidden="true"></iconify-icon>
+            <span>Attendance</span>
+          </a>
+          <a href="budget.html" class="pres-nav-link">
+            <iconify-icon icon="lucide:wallet" class="pres-nav-icon" aria-hidden="true"></iconify-icon>
+            <span>Budget</span>
+          </a>
+          <a href="permissions.html" class="pres-nav-link">
+            <iconify-icon icon="lucide:shield-check" class="pres-nav-icon" aria-hidden="true"></iconify-icon>
+            <span>Permissions</span>
+          </a>
+          <a href="statistics.html" class="pres-nav-link">
+            <iconify-icon icon="lucide:file-text" class="pres-nav-icon" aria-hidden="true"></iconify-icon>
+            <span>Reports</span>
+          </a>
+        </nav>
+
+        <a href="../shared/profile.html" class="pres-sidebar-profile">
+          <img
+            data-user-avatar
+            src="https://randomuser.me/api/portraits/men/32.jpg"
+            alt="Aarav Sharma profile portrait"
+            class="pres-profile-avatar"
+            width="40"
+            height="40"
+          />
+          <div>
+            <p data-user-fullname class="pres-profile-name">Aarav Sharma</p>
+            <p data-user-role class="pres-profile-role">Student President</p>
+          </div>
+        </a>
+      </div>
+    </dialog>
+
+    <script src="../../js/config.js"></script>
+    <script src="../../js/app.js"></script>
+    <script src="../../js/president/dashboard.js"></script>
+  </body>
+</html>

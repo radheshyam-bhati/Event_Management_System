@@ -6,5 +6,16 @@
     "avatarUrl": "https://randomuser.me/api/portraits/men/32.jpg",
     "termLabel": "Spring term · 2025",
     "registeredThisMonth": 2
+  },
+  {
+    "id": "u-pres-001",
+    "firstName": "Aarav",
+    "fullName": "Aarav Sharma",
+    "role": "Student President",
+    "roleKey": "president",
+    "avatarUrl": "https://randomuser.me/api/portraits/men/32.jpg",
+    "termLabel": "President workspace · 19 September 2024",
+    "academicYear": "AY 2024–25",
+    "club": "Student Council & Cultural Society"
   }
 ]
